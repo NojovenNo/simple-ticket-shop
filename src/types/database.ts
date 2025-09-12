@@ -1,90 +1,54 @@
+export interface Event {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  time: string;
+  location: string;
+  price: number;
+  total_tickets: number;
+  available_tickets: number;
+  image_url?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Ticket {
+  id: string;
+  event_id: string;
+  customer_email: string;
+  customer_name: string;
+  stripe_payment_id: string;
+  status: 'pending' | 'confirmed' | 'cancelled';
+  created_at: string;
+}
+
+export interface Profile {
+  id: string;
+  email: string;
+  role: 'user' | 'admin';
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Database {
   public: {
     Tables: {
       events: {
-        Row: {
-          id: string;
-          created_at: string;
-          title: string;
-          description: string | null;
-          date: string;
-          time: string;
-          location: string;
-          price: number;
-          total_tickets: number;
-          available_tickets: number;
-          image_url: string | null;
-          is_active: boolean;
-        };
-        Insert: {
-          id?: string;
-          created_at?: string;
-          title: string;
-          description?: string | null;
-          date: string;
-          time: string;
-          location: string;
-          price: number;
-          total_tickets: number;
-          available_tickets?: number;
-          image_url?: string | null;
-          is_active?: boolean;
-        };
-        Update: {
-          id?: string;
-          created_at?: string;
-          title?: string;
-          description?: string | null;
-          date?: string;
-          time?: string;
-          location?: string;
-          price?: number;
-          total_tickets?: number;
-          available_tickets?: number;
-          image_url?: string | null;
-          is_active?: boolean;
-        };
+        Row: Event;
+        Insert: Omit<Event, 'id' | 'created_at' | 'updated_at'>;
+        Update: Partial<Omit<Event, 'id' | 'created_at' | 'updated_at'>>;
       };
-      orders: {
-        Row: {
-          id: string;
-          created_at: string;
-          event_id: string;
-          customer_email: string;
-          customer_name: string;
-          quantity: number;
-          total_amount: number;
-          stripe_payment_id: string | null;
-          status: 'pending' | 'completed' | 'cancelled' | 'refunded';
-        };
-        Insert: {
-          id?: string;
-          created_at?: string;
-          event_id: string;
-          customer_email: string;
-          customer_name: string;
-          quantity: number;
-          total_amount: number;
-          stripe_payment_id?: string | null;
-          status?: 'pending' | 'completed' | 'cancelled' | 'refunded';
-        };
-        Update: {
-          id?: string;
-          created_at?: string;
-          event_id?: string;
-          customer_email?: string;
-          customer_name?: string;
-          quantity?: number;
-          total_amount?: number;
-          stripe_payment_id?: string | null;
-          status?: 'pending' | 'completed' | 'cancelled' | 'refunded';
-        };
+      tickets: {
+        Row: Ticket;
+        Insert: Omit<Ticket, 'id' | 'created_at'>;
+        Update: Partial<Omit<Ticket, 'id' | 'created_at'>>;
+      };
+      profiles: {
+        Row: Profile;
+        Insert: Omit<Profile, 'created_at' | 'updated_at'>;
+        Update: Partial<Omit<Profile, 'id' | 'created_at' | 'updated_at'>>;
       };
     };
   };
 }
-
-export type Event = Database['public']['Tables']['events']['Row'];
-export type EventInsert = Database['public']['Tables']['events']['Insert'];
-export type Order = Database['public']['Tables']['orders']['Row'];
-export type OrderInsert = Database['public']['Tables']['orders']['Insert'];
